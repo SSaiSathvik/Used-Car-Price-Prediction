@@ -1,0 +1,37 @@
+{
+  "coefficients": {
+    "miles_10k": -1782.5176202384607,
+    "cruise": 373.09215855843286,
+    "sound": 215.3747484878402,
+    "leather": 909.8314232537549
+  },
+  "configuration_usd": {
+    "Buick/sedan/6": 23510.7875777972,
+    "Cadillac/convertible/8": 64298.822348601294,
+    "Cadillac/sedan/6": 35279.1663922906,
+    "Cadillac/sedan/8": 41773.73854074206,
+    "Chevy/convertible/8": 43731.53049187636,
+    "Chevy/coupe/4": 15196.46695383684,
+    "Chevy/coupe/6": 22278.8704738409,
+    "Chevy/coupe/8": 38523.94676776362,
+    "Chevy/hatchback/4": 13669.456949846595,
+    "Chevy/hatchback/6": 19513.18385530789,
+    "Chevy/sedan/4": 15323.535621538487,
+    "Chevy/sedan/6": 20731.992274117252,
+    "Pontiac/coupe/4": 15028.975163365942,
+    "Pontiac/coupe/6": 17497.19337725513,
+    "Pontiac/coupe/8": 31394.813299218502,
+    "Pontiac/sedan/4": 15860.659759776949,
+    "Pontiac/sedan/6": 21580.619343973958,
+    "Pontiac/sedan/8": 25013.374663750084,
+    "Pontiac/wagon/4": 18826.491140522845,
+    "Saab/convertible/4": 35837.790975205775,
+    "Saab/sedan/4": 29938.434233633147,
+    "Saab/wagon/4": 31304.031601069746,
+    "Saturn/coupe/4": 17440.098248108916,
+    "Saturn/sedan/4": 15987.066477401502,
+    "Saturn/sedan/6": 18700.987169547196
+  },
+  "min_miles": 583,
+  "max_miles": 42691
+}
