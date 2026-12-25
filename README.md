@@ -8,7 +8,9 @@ The [dataset](data/cars.csv) contains historical suggested retail prices for 804
 
 ## Interactive estimator
 
-[Download the standalone estimator](https://github.com/SSaiSathvik/Used-Car-Price-Prediction/raw/refs/heads/main/index.html) and open the saved HTML file in a browser. You can also open `index.html` from a local checkout. Change the configuration, mileage and equipment to see each term in the price estimate. All calculations run locally.
+**[Try the live estimator](https://ssaisathvik.github.io/Used-Car-Price-Prediction/)** · [Download for offline use](https://github.com/SSaiSathvik/Used-Car-Price-Prediction/raw/refs/heads/main/index.html)
+
+Change the configuration, mileage and equipment to see each term in the price estimate. All calculations run locally.
 
 ## What the training data shows
 
