@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Used car price estimator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f5;color:#152e41;font:16px/1.5 system-ui}main{max-width:920px;margin:5vh auto;padding:24px}h1{letter-spacing:-.04em;line-height:1.1;font-size:clamp(32px,5vw,48px);margin:12px 0}h2{font-size:20px;margin:0 0 18px}small{font-size:13px;letter-spacing:.12em;font-weight:700;color:#00695e}p{margin:10px 0 24px}article,form,section{border-radius:18px;padding:26px;background:white}div.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}article{background:#11384a;color:white;display:flex;flex-direction:column;justify-content:center}article small{color:#91ecdd}output{font-size:clamp(30px,4vw,46px);font-weight:650;font-variant-numeric:tabular-nums}label{display:block;font-weight:600}select,input{font:inherit;accent-color:#01766a}select{width:100%;margin:8px 0 20px;border-radius:7px;border:1px solid #afc0c8;padding:10px;color:inherit;background:white}input[type=range]{width:100%;margin:14px 0 20px}span{float:right}fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}fieldset label{font-size:14px}section{margin-top:16px}.row{display:grid;grid-template-columns:112px 1fr 88px;align-items:center;gap:10px;font-size:14px;margin:8px 0}.row b{text-align:right}i{background:#157b75;height:13px;border-radius:3px}footer{font-size:14px;color:#496172;margin:18px 0}#parts{font-size:15px;line-height:2} @media(max-width:670px){div.grid{grid-template-columns:1fr}main{padding:14px;margin:16px auto}form,article,section{padding:18px}.row{grid-template-columns:95px 1fr 70px}}
+</style>
+<main><small>2005 GM VEHICLES · HISTORICAL USD</small>
+<h1>Used car price estimator</h1><p>Explore how mileage and equipment change a fitted price across 25 vehicle configurations.</p>
+<div class="grid"><form id="controls">
+<label for="config">Make, body and cylinders</label><select id="config"></select>
+<label for="miles">Mileage <span id="distance"></span></label><input type="range" id="miles" step="1" value="20000" min="583" max="42691">
+<fieldset><label><input id="cruise" type="checkbox" checked> Cruise</label><label><input id="sound" type="checkbox"> Sound</label><label><input id="leather" type="checkbox"> Leather</label></fieldset></form>
+<article><small>ESTIMATED RETAIL PRICE</small><output id="price" aria-live="polite"></output><div id="parts"></div></article></div>
+<section><h2>Median training price by make</h2><div id="chart"></div><footer>Counts in parentheses represent training cars. Medians reflect differences in the mix of body styles, engines and equipment.</footer></section>
+<footer>Historical estimates only. Mean absolute error on 161 held-out cars was $1,450. This is an average error, not a prediction interval. Source — Kuiper (2008), modeldata car_prices.</footer></main>
+<script>
+const model={
+  "coefficients": {
+    "miles_10k": -1782.5176202384607,
+    "cruise": 373.09215855843286,
+    "sound": 215.3747484878402,
+    "leather": 909.8314232537549
+  },
+  "configuration_usd": {
+    "Buick/sedan/6": 23510.7875777972,
+    "Cadillac/convertible/8": 64298.822348601294,
+    "Cadillac/sedan/6": 35279.1663922906,
+    "Cadillac/sedan/8": 41773.73854074206,
+    "Chevy/convertible/8": 43731.53049187636,
+    "Chevy/coupe/4": 15196.46695383684,
+    "Chevy/coupe/6": 22278.8704738409,
+    "Chevy/coupe/8": 38523.94676776362,
+    "Chevy/hatchback/4": 13669.456949846595,
+    "Chevy/hatchback/6": 19513.18385530789,
+    "Chevy/sedan/4": 15323.535621538487,
+    "Chevy/sedan/6": 20731.992274117252,
+    "Pontiac/coupe/4": 15028.975163365942,
+    "Pontiac/coupe/6": 17497.19337725513,
+    "Pontiac/coupe/8": 31394.813299218502,
+    "Pontiac/sedan/4": 15860.659759776949,
+    "Pontiac/sedan/6": 21580.619343973958,
+    "Pontiac/sedan/8": 25013.374663750084,
+    "Pontiac/wagon/4": 18826.491140522845,
+    "Saab/convertible/4": 35837.790975205775,
+    "Saab/sedan/4": 29938.434233633147,
+    "Saab/wagon/4": 31304.031601069746,
+    "Saturn/coupe/4": 17440.098248108916,
+    "Saturn/sedan/4": 15987.066477401502,
+    "Saturn/sedan/6": 18700.987169547196
+  },
+  "min_miles": 583,
+  "max_miles": 42691
+}
+, makes=[{"make":"Cadillac","count":67,"median":39072.39,"min":28040.13,"max":70755.47},{"make":"Saab","count":89,"median":29197.79,"min":23249.84,"max":38167.17},{"make":"Buick","count":61,"median":21183.12,"min":15048.04,"max":26781.81},{"make":"Pontiac","count":120,"median":17152.405,"min":12209.56,"max":32422.76},{"make":"Chevy","count":258,"median":14771.535,"min":8638.93,"max":47065.21},{"make":"Saturn","count":48,"median":13705.595,"min":11413.53,"max":18490.98}];
+const el=id=>document.getElementById(id), money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+for(const key of Object.keys(model.configuration_usd))el('config').add(new Option(key.replaceAll('/',' · ')+' cyl',key));
+el('config').value='Chevy/sedan/4';
+el('miles').min=model.min_miles;el('miles').max=model.max_miles;
+function render(){
+ const miles=Number(el('miles').value), base=model.configuration_usd[el('config').value], w=model.coefficients;
+ const usage=w.miles_10k*miles/10000;
+ const options=['cruise','sound','leather'].reduce((sum,k)=>sum+(el(k).checked?w[k]:0),0);
+ el('distance').textContent=miles.toLocaleString('en-US')+' mi';
+ el('price').textContent=money(base+usage+options);
+ el('parts').replaceChildren();
+ for(const [name,value] of [['Base coefficient',base],['Mileage',usage],['Equipment',options]]){
+  const line=document.createElement('div'), amount=document.createElement('span');
+  line.textContent=name;amount.textContent=money(value);line.append(amount);el('parts').append(line);
+ }
+}
+el('controls').addEventListener('input',render);render();
+for(const m of makes){
+ const line=document.createElement('div'), bar=document.createElement('i'), cost=document.createElement('b');
+ line.className='row';line.textContent=m.make+' ('+m.count+')';bar.style.width=100*m.median/makes[0].median+'%';
+ cost.textContent='$'+Math.round(m.median).toLocaleString('en-US');line.append(bar,cost);el('chart').append(line);
+}
+</script></html>

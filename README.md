@@ -6,6 +6,16 @@ How much does knowing a car’s configuration and mileage improve a price estima
 
 The [dataset](data/cars.csv) contains historical suggested retail prices for 804 model-year 2005 GM vehicles across six makes. All prices are in US dollars. This project is a historical benchmark and cannot estimate current market prices in India or elsewhere.
 
+## Interactive estimator
+
+[Download the standalone estimator](https://github.com/SSaiSathvik/Used-Car-Price-Prediction/raw/refs/heads/main/index.html) and open the saved HTML file in a browser. You can also open `index.html` from a local checkout. Change the configuration, mileage and equipment to see each term in the price estimate. All calculations run locally.
+
+## What the training data shows
+
+Among the 643 training vehicles, median prices ranged from $13,706 for Saturn to $39,072 for Cadillac. Chevy accounts for 258 cars, so the sample is uneven across makes. The overall Pearson correlation between price and mileage is only −0.146. The mix of configurations helps explain why mileage alone gives an incomplete picture.
+
+[Training summaries by make](results/by_make.csv) include counts, medians and ranges. The interactive chart uses the same data. Run `python explore.py` after training to refresh both the chart and the estimator from the exported coefficients.
+
 ## Try a prediction
 
 The saved [coefficients](results/model.json) and Python standard library are enough to run this example from the repository root.
