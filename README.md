@@ -1,6 +1,6 @@
 # Used Car Price Prediction
 
-[![Verify model](https://github.com/SSaiSathvik/Used-Car-Price-Prediction/actions/workflows/check.yml/badge.svg)](https://github.com/SSaiSathvik/Used-Car-Price-Prediction/actions/workflows/check.yml)
+[![Verification](https://github.com/SSaiSathvik/Used-Car-Price-Prediction/actions/workflows/check.yml/badge.svg)](https://github.com/SSaiSathvik/Used-Car-Price-Prediction/actions/workflows/check.yml) ![Stack](https://img.shields.io/badge/Python-Linear%20regression-494484) [![Try the estimator](https://img.shields.io/badge/Try%20the%20estimator-166564)](https://ssaisathvik.github.io/Used-Car-Price-Prediction/)
 
 How much does knowing a car’s configuration and mileage improve a price estimate? On 161 held-out cars, multiple linear regression reduced mean absolute error from **$7,214 to $1,450** compared with predicting the training median for every vehicle.
 
